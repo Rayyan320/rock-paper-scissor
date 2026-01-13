@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper and Scissor</title>
+</head>
+<body>
+    <script>
+        function getComputerChoice() {
+            let comp_choice = Math.random();
+            if(comp_choice <= 0.33)  {
+                return "rock"
+            }
+            else if(comp_choice > 0.33 && comp_choice <= 0.66)  {
+                return "paper"
+            }
+            else {
+                return "scissor"
+            }
+            
+        }
+
+        function getHumanChoice() {
+            return prompt("Choose between rock, paper and scissor").toLowerCase();
+        }
+
+        let humanscore = 0;
+        let computerscore = 0;
+
+        function playRound(humanChoice,computerChoice) {
+           if(humanChoice == computerChoice)  {
+            return "It's a draw"
+           }
+           
+            if (humanChoice === "rock") {
+                if (computerChoice === "scissor") {
+                humanscore++;
+                return "You win! Rock beats scissor";
+                }
+                else {
+                computerscore++;
+                return "You lose! Paper beats rock";
+                }
+            }
+            if (humanChoice === "paper") {
+                if (computerChoice === "rock") {
+                humanscore++;
+                return "You win! Paper beats rock";
+                }
+                else {
+                computerscore++;
+                return "You lose! Scissor beats paper";
+                }
+                }
+
+            if (humanChoice === "scissor") {
+                if (computerChoice === "paper") {
+                humanscore++;
+                return "You win! Scissor beats paper";
+                }
+                else {
+                computerscore++;
+                return "You lose! Rock beats scissor";
+                }
+            }
+        }
+            
+        function playGame()   {
+            for(i=1;i<=5;i++)  {
+                const humanSelection = getHumanChoice();
+                const compSelection = getComputerChoice();
+
+                let result = playRound(humanSelection,compSelection)
+                console.log(`Round ${i} : ${result}`);
+            }
+        }
+
+        playGame();
+    </script>
+    
+</body>
+</html>
